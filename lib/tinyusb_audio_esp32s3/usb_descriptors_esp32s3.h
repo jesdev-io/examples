@@ -1,0 +1,25 @@
+#ifndef USB_DESCRIPTORS_ESP32S3_H_
+#define USB_DESCRIPTORS_ESP32S3_H_
+
+#include <stdint.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#define ESP32S3_USB_AUDIO_SAMPLE_RATE 48000U
+#define ESP32S3_USB_SPEAKER_CHANNELS  2U
+#define ESP32S3_USB_MIC_CHANNELS      1U
+#define ESP32S3_USB_BYTES_PER_SAMPLE  2U
+#define ESP32S3_USB_SAMPLES_PER_MS    (ESP32S3_USB_AUDIO_SAMPLE_RATE / 1000U)
+#define ESP32S3_USB_OUT_BYTES_PER_MS  (ESP32S3_USB_SAMPLES_PER_MS * ESP32S3_USB_SPEAKER_CHANNELS * ESP32S3_USB_BYTES_PER_SAMPLE)
+#define ESP32S3_USB_IN_BYTES_PER_MS   (ESP32S3_USB_SAMPLES_PER_MS * ESP32S3_USB_MIC_CHANNELS * ESP32S3_USB_BYTES_PER_SAMPLE)
+
+uint16_t usb_audio_esp32s3_descriptor_cb(uint8_t *dst, uint8_t *itf);
+uint16_t usb_audio_esp32s3_descriptor_len(void);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

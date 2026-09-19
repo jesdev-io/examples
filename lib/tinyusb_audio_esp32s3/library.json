@@ -1,0 +1,21 @@
+{
+  "name": "tinyusb_audio_esp32s3",
+  "version": "0.0.1",
+  "build": {
+    "flags": [
+      "-I $PROJECT_PACKAGES_DIR/framework-arduinoespressif32/tools/sdk/esp32s3/include/arduino_tinyusb/tinyusb/src",
+      "-I $PROJECT_PACKAGES_DIR/framework-arduinoespressif32/tools/sdk/esp32s3/include/arduino_tinyusb/tinyusb/src/class/audio",
+      "-D CFG_TUD_AUDIO=1",
+      "-D CFG_TUD_AUDIO_FUNC_1_DESC_LEN=234",
+      "-D CFG_TUD_AUDIO_FUNC_1_N_AS_INT=2",
+      "-D CFG_TUD_AUDIO_FUNC_1_CTRL_BUF_SZ=64",
+      "-D CFG_TUD_AUDIO_ENABLE_EP_IN=1",
+      "-D CFG_TUD_AUDIO_ENABLE_EP_OUT=1",
+      "-D CFG_TUD_AUDIO_ENABLE_FEEDBACK_EP=0",
+      "-D CFG_TUD_AUDIO_FUNC_1_EP_IN_SZ_MAX=96",
+      "-D CFG_TUD_AUDIO_FUNC_1_EP_OUT_SZ_MAX=192",
+      "-D CFG_TUD_AUDIO_FUNC_1_EP_IN_SW_BUF_SZ=768",
+      "-D CFG_TUD_AUDIO_FUNC_1_EP_OUT_SW_BUF_SZ=1536"
+    ]
+  }
+}
